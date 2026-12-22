@@ -19,7 +19,7 @@
 <body>
 <main>
   <h1>Privacy policy</h1>
-  <p class="muted">zeromail · Effective 14 October 2026</p>
+  <p class="muted">zeromail · Effective 22 December 2026</p>
 
   <p>zeromail is a personal Gmail app for the Mac and the iPhone, made by one person for their own use. It isn't sold or offered to the public. This page explains what both apps do with Google account data. Everything below applies to the Mac app and the iPhone app alike unless it says otherwise.</p>
 
@@ -27,8 +27,10 @@
   <p>After you sign in with Google and give permission, zeromail accesses:</p>
   <ul>
     <li><b>Gmail:</b> your messages, labels and drafts, so it can show, sort, archive, label and send mail when you ask it to. zeromail can't permanently delete mail.</li>
+    <li><b>Gmail settings:</b> your vacation responder and your Gmail filters, so you can turn your out-of-office reply on or off and make or remove filters (for example for senders you block or archive automatically) when you ask it to. zeromail doesn't change any other Gmail setting.</li>
     <li><b>Google Calendar:</b> your events and the list of your calendars, so it can show your day next to an invitation and in the calendar view, answer invitations, share your free times in an email and add bookings to your calendar when you ask it to.</li>
     <li><b>Google Contacts (read-only):</b> your contacts and the people you've emailed ("other contacts"), so it can suggest recipients as you type an address and show people's photos. zeromail never creates, changes or deletes contacts.</li>
+    <li><b>Your company's directory (read-only, work accounts):</b> when a colleague is in one of your meetings or emails and isn't in your contacts, the Mac app looks up that one address to show their photo. It never downloads the whole directory, and photos are kept only while the app is open.</li>
     <li><b>Basic profile:</b> your name, email address and profile photo, to show which account you're using.</li>
   </ul>
 
@@ -52,8 +54,16 @@
   <h2>Instant notifications (iPhone, when turned on)</h2>
   <ul>
     <li>Gmail tells a small relay in the developer's own Google Cloud project that your inbox changed: your account address and a change number, no email content. The relay forwards a "check your mail" signal through Apple's push service to your iPhone, which then reads the new email from Gmail itself and shows the notification.</li>
-    <li>The relay stores only a one-way hash of your email address and your device's push token. It never receives email, contacts, calendar data or anything that could sign in to your Google account.</li>
+    <li>The relay stores only a one-way hash of your email address and your device's push token. It never receives email, contacts or anything that could sign in to your Google account, and no calendar data except what you choose to share in a booking link (below).</li>
+    <li>Calendar changes work the same way: Google Calendar tells the relay "this calendar changed" (no event details), and the relay wakes your iPhone to read its calendar.</li>
     <li>Signing out on the iPhone deletes them from the relay and stops Gmail's signal; Google also stops the signal by itself within 7 days if the app doesn't renew it.</li>
+  </ul>
+
+  <h2>Booking links (Share Availability, when you use it)</h2>
+  <ul>
+    <li>When you share times to book, the relay keeps what you put in the link: the times, the meeting's title, length, place and any extra guests, whether it has a Google Meet link, the name, email address and profile photo shown on the page (as the app sends them, from your Google account) and your time zone, with a one-way hash of your address. The link is random and is stored only as a hash; a list of your links (by that hash, with when each was made and its last time) lets you see and cancel them from either device.</li>
+    <li>The person who books types their name, email and an optional note, and can ask for a Google Meet link. The relay keeps them only until your Mac or iPhone collects the booking and creates the event on your Google Calendar (Google emails them the invitation); then it deletes them, and anything not collected within 7 days.</li>
+    <li>The page loads nothing from other sites and uses no cookies or trackers. A link stops taking bookings after one booking, when its last time has passed, or when you cancel it, and is deleted 7 days after its last time. The relay never has access to your Google account.</li>
   </ul>
 
   <h2>Sharing</h2>
